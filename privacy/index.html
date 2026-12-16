@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy | Dictel</title>
+<meta name="description" content="How the Dictel website and email handle personal data.">
+<link rel="canonical" href="https://dictel.io/privacy/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cstyle%3E.o%7Bfill:%231a63c9%7D.i%7Bfill:%23fff%7D@media (prefers-color-scheme:dark)%7B.o%7Bfill:%236aa8ff%7D.i%7Bfill:%2307090c%7D%7D%3C/style%3E%3Crect class='o' width='22' height='22' rx='4'/%3E%3Crect class='i' x='7' y='7' width='8' height='8' rx='2'/%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#07090c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/jetbrains-mono-latin.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-sans-latin.woff2) format('woff2')}
+:root{color-scheme:dark;
+  --bg:#07090c;--ink:#e4e8ee;--mut:#8a94a3;--line:rgba(255,255,255,.08);--card:#0b0e12;
+  --acc:#6aa8ff;--red:#ff6b6b;--blue:#6aa8ff;--ok:#5fd49a;
+  --failbg:#2a1517;--sparebg:#132238;--dim:#4a5563;--dimbar:#3a434e;--sparebar:#3f6fae;--nodebg:#0c1015;
+  --glow1:rgba(80,150,255,.20);--glow2:rgba(95,212,154,.09);--edge:rgba(140,190,255,.7);--shadow:rgba(60,130,255,.35)}
+/* The two light blocks below must stay identical. */
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;
+  --bg:#f6f7f9;--ink:#11151a;--mut:#5b6370;--line:rgba(10,14,20,.1);--card:#ffffff;
+  --acc:#1a63c9;--red:#c43030;--blue:#1a63c9;--ok:#137547;
+  --failbg:#fdeeee;--sparebg:#e9f1fd;--dim:#949ca8;--dimbar:#b4bcc6;--sparebar:#5f93dc;--nodebg:#ffffff;
+  --glow1:rgba(29,111,224,.10);--glow2:rgba(23,138,82,.06);--edge:rgba(29,111,224,.5);--shadow:rgba(20,60,120,.25)}}
+:root[data-theme=light]{color-scheme:light;
+  --bg:#f6f7f9;--ink:#11151a;--mut:#5b6370;--line:rgba(10,14,20,.1);--card:#ffffff;
+  --acc:#1a63c9;--red:#c43030;--blue:#1a63c9;--ok:#137547;
+  --failbg:#fdeeee;--sparebg:#e9f1fd;--dim:#949ca8;--dimbar:#b4bcc6;--sparebar:#5f93dc;--nodebg:#ffffff;
+  --glow1:rgba(29,111,224,.10);--glow2:rgba(23,138,82,.06);--edge:rgba(29,111,224,.5);--shadow:rgba(20,60,120,.25)}
+
+*{box-sizing:border-box}
+body{margin:0;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;position:relative;overflow-x:clip;
+  color:var(--ink);font:16px/1.6 'IBM Plex Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+  --gx:calc(50% + 280px);--gy:42%;
+  background:radial-gradient(900px 640px at var(--gx) var(--gy),var(--glow1),transparent 70%),radial-gradient(700px 520px at calc(50% + 520px) 85%,var(--glow2),transparent 70%),var(--bg)}
+body::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;
+  mask-image:radial-gradient(1200px 860px at var(--gx) var(--gy),#000 20%,transparent 80%);-webkit-mask-image:radial-gradient(1200px 860px at var(--gx) var(--gy),#000 20%,transparent 80%)}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+.band{position:relative;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header.band{padding-top:clamp(24px,4vw,44px)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font:600 18px 'JetBrains Mono',monospace;text-decoration:none;display:inline-flex;align-items:center;gap:10px;min-height:44px}
+.logo i{width:22px;height:22px;border-radius:4px;display:inline-grid;place-items:center;background:var(--acc)}
+.logo i::after{content:"";width:8px;height:8px;border-radius:2px;background:var(--bg)}
+nav a.link{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;text-decoration:none;color:var(--mut);font:13.5px 'JetBrains Mono',monospace}
+nav a.link{margin-right:-6px}
+nav a.link:focus-visible{color:var(--ink)}
+@media (hover:hover){nav a.link:hover{color:var(--ink)}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+main.band{flex:1;display:flex;flex-direction:column;justify-content:center;
+  padding-block:clamp(32px,min(9vw,12vh),128px) clamp(32px,min(7vw,9vh),104px)}
+main .wrap{width:100%}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(36px,5vw,80px);align-items:center}
+h1{font:600 clamp(40px,3.9vw,50px)/1.1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:-.035em;margin:0;text-wrap:balance;overflow-wrap:break-word}
+@media (min-width:360px){.nw{white-space:nowrap}}
+p{margin:0;text-wrap:pretty}
+.lede{font-size:clamp(17px,1.6vw,19px);color:var(--mut);max-width:52ch;margin-top:20px}
+.focus{margin-top:24px;display:inline-flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font:13.5px/1.5 'JetBrains Mono',monospace;color:var(--mut);border:1px solid var(--line);border-radius:8px;padding:10px 14px;background:var(--card)}
+.focus b{color:var(--ok);font-weight:500}
+.contact{margin-top:clamp(28px,4vw,48px)}
+.mail{display:inline-block;padding:10px 0;font:600 clamp(19px,2vw,24px)/1.3 'JetBrains Mono',monospace;color:var(--acc);text-decoration:none;overflow-wrap:anywhere}
+.mail:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+figure{margin:0}
+.panel{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:clamp(14px,2vw,22px);position:relative;overflow:hidden;box-shadow:0 30px 80px -30px var(--shadow)}
+.panel::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,var(--edge),transparent)}
+.panel svg{display:block;width:100%;height:auto}
+footer.band{padding-bottom:max(clamp(24px,4vw,40px),calc(env(safe-area-inset-bottom,0px) + 12px))}
+footer p{padding-top:24px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}
+footer a{color:var(--mut);text-underline-offset:3px;display:inline-block;padding:10px 0;margin:-10px 0}
+footer a:hover{color:var(--ink)}
+@media (max-width:900px){
+  body{--gx:50%;--gy:60%}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  h1{font-size:clamp(28px,calc(2.6vw + 17px),40px)}
+  .wrap{max-width:600px}
+}
+@media (forced-colors:active){
+  .logo i{forced-color-adjust:none;background:CanvasText}
+  .logo i::after{background:Canvas}
+}
+@media print{
+  :root,:root[data-theme]{color-scheme:light;--bg:#fff;--ink:#11151a;--mut:#5b6370;--line:rgba(10,14,20,.25);--card:#fff;
+    --acc:#1a63c9;--red:#c43030;--blue:#1a63c9;--ok:#137547;--failbg:#fdeeee;--sparebg:#e9f1fd;
+    --dim:#949ca8;--dimbar:#b4bcc6;--sparebar:#5f93dc;--nodebg:#fff;
+    --glow1:transparent;--glow2:transparent;--shadow:transparent;--edge:transparent}
+  body::before{display:none}
+  .panel{box-shadow:none}
+  .logo i,.logo i::after{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+<style>
+main.band{justify-content:flex-start}
+.doc{max-width:68ch}
+.doc h1{font-size:clamp(28px,3vw,38px)}
+.doc h2{font:600 16px/1.4 'JetBrains Mono',ui-monospace,monospace;margin:32px 0 8px;letter-spacing:-.01em}
+.doc p{color:var(--mut);margin:0 0 12px}
+.doc .date{font:13.5px 'JetBrains Mono',monospace;margin-top:12px}
+.doc a{color:var(--acc);text-underline-offset:3px;overflow-wrap:anywhere}
+.big{font:600 clamp(56px,10vw,120px)/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:-.04em;color:var(--red)}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="logo" href="./"><i aria-hidden="true"></i>Dictel</a>
+      <a class="link" href="mailto:hello@dictel.io">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <article class="doc">
+      <h1>Privacy</h1>
+      <p class="date">Last updated: December 16, 2026</p>
+
+      <h2>Who we are</h2>
+      <p>This website is operated by Dictel LLC. For any privacy question or request, write to <a href="mailto:hello@dictel.io">hello@dictel.io</a>.</p>
+
+      <h2>What this site collects</h2>
+      <p>Nothing, directly. The site has no cookies, analytics, trackers, forms or advertising, and it does not store anything in your browser. Fonts and images are served from this site, not from third parties.</p>
+
+      <h2>Hosting</h2>
+      <p>The site is hosted on GitHub Pages (GitHub, Inc.). Like any web server, GitHub receives your IP address and basic request data when you load a page, and may keep it in logs for security and to run the service. We do not have access to those logs. See <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub&rsquo;s privacy statement</a>.</p>
+
+      <h2>Email</h2>
+      <p>If you email us, we receive your address and whatever you write. We use it only to reply and to keep a record of the conversation, and we do not share it or add you to any mailing list. Incoming mail to dictel.io is forwarded by Cloudflare Email Routing (Cloudflare, Inc.) to our email provider, which stores it on our behalf. We keep correspondence for as long as it is needed for the conversation or any resulting business relationship, and delete it on request unless we must keep it by law.</p>
+
+      <h2>Visitors in the EU, EEA and UK</h2>
+      <p>Our legal basis is our legitimate interest in running a secure website and in answering messages you send us (GDPR Art. 6(1)(f)), and steps you ask us to take before a possible contract (Art. 6(1)(b)). GitHub and Cloudflare are US companies; transfers rely on the EU-US Data Privacy Framework and standard contractual clauses.</p>
+
+      <h2>Your rights</h2>
+      <p>You can ask for access to, correction or deletion of your personal data, restrict or object to its use, and ask for a copy, by emailing <a href="mailto:hello@dictel.io">hello@dictel.io</a>. You can also complain to your local data-protection authority.</p>
+
+      <h2>Changes</h2>
+      <p>We will update this page if anything changes, with a new date above.</p>
+    </article>
+  </div>
+</main>
+
+<footer class="band">
+  <div class="wrap"><p>© 2026 Dictel LLC · <a href="/privacy/">Privacy</a></p></div>
+</footer>
+</body>
+</html>

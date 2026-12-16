@@ -17,11 +17,17 @@
 <meta property="og:image:alt" content="Dictel: software for high-performance, reliable computing, with a diagram of a compute grid recovering from a failed node.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cstyle%3E.o%7Bfill:%231a63c9%7D.i%7Bfill:%23fff%7D@media (prefers-color-scheme:dark)%7B.o%7Bfill:%236aa8ff%7D.i%7Bfill:%2307090c%7D%7D%3C/style%3E%3Crect class='o' width='22' height='22' rx='4'/%3E%3Crect class='i' x='7' y='7' width='8' height='8' rx='2'/%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#07090c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/jetbrains-mono-latin.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-sans-latin.woff2) format('woff2')}
 :root{color-scheme:dark;
   --bg:#07090c;--ink:#e4e8ee;--mut:#8a94a3;--line:rgba(255,255,255,.08);--card:#0b0e12;
   --acc:#6aa8ff;--red:#ff6b6b;--blue:#6aa8ff;--ok:#5fd49a;
@@ -57,7 +63,10 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .logo i{width:22px;height:22px;border-radius:4px;display:inline-grid;place-items:center;background:var(--acc)}
 .logo i::after{content:"";width:8px;height:8px;border-radius:2px;background:var(--bg)}
 nav a.link{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;text-decoration:none;color:var(--mut);font:13.5px 'JetBrains Mono',monospace}
-nav a.link:hover{color:var(--ink)}
+nav a.link{margin-right:-6px}
+nav a.link:focus-visible{color:var(--ink)}
+@media (hover:hover){nav a.link:hover{color:var(--ink)}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 main.band{flex:1;display:flex;flex-direction:column;justify-content:center;
   padding-block:clamp(32px,min(9vw,12vh),128px) clamp(32px,min(7vw,9vh),104px)}
 main .wrap{width:100%}
@@ -75,8 +84,10 @@ figure{margin:0}
 .panel{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:clamp(14px,2vw,22px);position:relative;overflow:hidden;box-shadow:0 30px 80px -30px var(--shadow)}
 .panel::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,var(--edge),transparent)}
 .panel svg{display:block;width:100%;height:auto}
-footer.band{padding-bottom:clamp(24px,4vw,40px)}
+footer.band{padding-bottom:max(clamp(24px,4vw,40px),calc(env(safe-area-inset-bottom,0px) + 12px))}
 footer p{padding-top:24px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}
+footer a{color:var(--mut);text-underline-offset:3px;display:inline-block;padding:10px 0;margin:-10px 0}
+footer a:hover{color:var(--ink)}
 @media (max-width:900px){
   body{--gx:50%;--gy:60%}
   .grid{grid-template-columns:minmax(0,1fr)}
@@ -136,7 +147,7 @@ footer p{padding-top:24px;border-top:1px solid var(--line);font-size:13.5px;colo
 </main>
 
 <footer class="band">
-  <div class="wrap"><p>© 2026 Dictel LLC</p></div>
+  <div class="wrap"><p>© 2026 Dictel LLC · <a href="/privacy/">Privacy</a></p></div>
 </footer>
 </body>
 </html>
